@@ -1,0 +1,147 @@
+{
+ "tag": "unc-0.1.89-r2",
+ "base": "http://10.10.20.215:8092",
+ "when": "2026-12-21T16:46:18",
+ "cases": [
+  {
+   "case": "decode_150",
+   "target_prompt_tokens": 150,
+   "wall_s": 3.01,
+   "usage": {
+    "prompt_tokens": 271,
+    "completion_tokens": 300,
+    "total_tokens": 571,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 124
+    },
+    "service_tier": "standard"
+   },
+   "finish": "length",
+   "prompt_tokens": 271,
+   "prompt_read": 271,
+   "reused": 0,
+   "prompt_ms": 424.4,
+   "prefill_tok_s": 638.5,
+   "output_tokens": 300,
+   "decode_ms": 2578.3,
+   "decode_tok_s": 116.4,
+   "drafts_offered": 212,
+   "drafts_accepted": 142,
+   "pcie_share": 0.028,
+   "ram_blobs": 0,
+   "first_engine_token_s": 0.439
+  },
+  {
+   "case": "decode_2k",
+   "target_prompt_tokens": 2000,
+   "wall_s": 4.21,
+   "usage": {
+    "prompt_tokens": 3323,
+    "completion_tokens": 277,
+    "total_tokens": 3600,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 47
+    },
+    "service_tier": "standard"
+   },
+   "finish": "stop",
+   "prompt_tokens": 3323,
+   "prompt_read": 3323,
+   "reused": 0,
+   "prompt_ms": 1709.4,
+   "prefill_tok_s": 1944.0,
+   "output_tokens": 277,
+   "decode_ms": 2495.9,
+   "decode_tok_s": 111.0,
+   "drafts_offered": 190,
+   "drafts_accepted": 121,
+   "pcie_share": 0.011,
+   "ram_blobs": 0,
+   "first_engine_token_s": 1.723
+  },
+  {
+   "case": "prefill_12k",
+   "target_prompt_tokens": 12000,
+   "wall_s": 9.28,
+   "usage": {
+    "prompt_tokens": 20023,
+    "completion_tokens": 8,
+    "total_tokens": 20031,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 8
+    },
+    "service_tier": "standard"
+   },
+   "finish": "length",
+   "prompt_tokens": 20023,
+   "prompt_read": 20023,
+   "reused": 0,
+   "prompt_ms": 9190.7,
+   "prefill_tok_s": 2178.6,
+   "output_tokens": 8,
+   "decode_ms": 76.0,
+   "decode_tok_s": 105.3,
+   "drafts_offered": 6,
+   "drafts_accepted": 4,
+   "pcie_share": 0.07,
+   "ram_blobs": 0,
+   "first_engine_token_s": 9.207
+  },
+  {
+   "case": "prefill_30k",
+   "target_prompt_tokens": 30000,
+   "wall_s": 24.07,
+   "usage": {
+    "prompt_tokens": 50018,
+    "completion_tokens": 8,
+    "total_tokens": 50026,
+    "prompt_tokens_details": {
+     "cached_tokens": 0
+    },
+    "completion_tokens_details": {
+     "reasoning_tokens": 8
+    },
+    "service_tier": "standard"
+   },
+   "finish": "length",
+   "prompt_tokens": 50018,
+   "prompt_read": 50018,
+   "reused": 0,
+   "prompt_ms": 23939.6,
+   "prefill_tok_s": 2089.3,
+   "output_tokens": 8,
+   "decode_ms": 70.4,
+   "decode_tok_s": 113.6,
+   "drafts_offered": 6,
+   "drafts_accepted": 4,
+   "pcie_share": 0.019,
+   "ram_blobs": 0,
+   "first_engine_token_s": 23.962
+  }
+ ],
+ "engine_version": "0.1.89",
+ "engine_meta": {
+  "model": "qwen4-35b-a3b-gsq-rco-iq3_xxs-ablit",
+  "kv": "q4_0",
+  "spec": 12,
+  "drafting": "mtp",
+  "mtp_max": 3,
+  "lookup": 3,
+  "pool_workers": 7,
+  "expert_slots": 5852,
+  "experts": 10240,
+  "expert_cache_mib": 6581,
+  "prefill_cap": 4096,
+  "arena_mib": 11548,
+  "vram_free_mib": 664
+ }
+}

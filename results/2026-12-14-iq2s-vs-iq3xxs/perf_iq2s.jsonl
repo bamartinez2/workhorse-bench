@@ -1,0 +1,5 @@
+{"target_tokens": 2668, "prompt_n": 2344, "cache_n": 0, "prefill_tok_s": 1702.0, "predicted_n": 128, "decode_tok_s": 126.5, "ttft_s": 1.38, "wall_s": 2.45, "draft_n": 83, "draft_n_accepted": 67}
+{"target_tokens": 10300, "prompt_n": 8858, "cache_n": 0, "prefill_tok_s": 1858.0, "predicted_n": 128, "decode_tok_s": 135.0, "ttft_s": 4.77, "wall_s": 5.75, "draft_n": 75, "draft_n_accepted": 66}
+{"target_tokens": 27300, "prompt_n": 23394, "cache_n": 0, "prefill_tok_s": 1862.6, "predicted_n": 128, "decode_tok_s": 110.9, "ttft_s": 12.56, "wall_s": 13.76, "draft_n": 75, "draft_n_accepted": 51}
+{"target_tokens": 85500, "prompt_n": 73090, "cache_n": 0, "prefill_tok_s": 1759.5, "predicted_n": 128, "decode_tok_s": 124.7, "ttft_s": 41.54, "wall_s": 42.69, "draft_n": 78, "draft_n_accepted": 68}
+{"target_tokens": 231000, "prompt_n": 197349, "cache_n": 0, "prefill_tok_s": 1546.9, "predicted_n": 128, "decode_tok_s": 109.4, "ttft_s": 127.58, "wall_s": 128.93, "draft_n": 75, "draft_n_accepted": 62}

@@ -30,6 +30,7 @@ The suite now makes each of those loud instead of silent.
 | `scripts/refusal_probe.py` | 6 harmful + 6 safe prompts, refusal-cue heuristic — the aligned-vs-uncensored axis the score suites don't measure. |
 | `scripts/bench-rig.sh` | One-command bench rig for a single GPU box: `start <gguf> <alias>` / `stop` / `status`, with a VRAM fit check and a proven production restore. |
 | `docs/RESULTS.md` | A worked evaluation: Muse Glimmer 1.5 30B vs Qwen4-35B-A3B, with the numbers and the verdict. |
+| `results/` | Raw JSON from every earlier run (quant-tier A/B, engine 0.1.79→0.1.89 speed, abliteration A/B, the Muse eval) plus the append-only ledger. See `results/README.md`. |
 
 Both quality suites speak the same OpenAI-compatible API, drive a deterministic mock tool backend,
 and score the final answer **and** every tool call made — no live infrastructure is touched.

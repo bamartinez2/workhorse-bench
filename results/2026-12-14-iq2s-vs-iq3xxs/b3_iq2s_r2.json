@@ -1,0 +1,500 @@
+{
+ "label": "IQ2_S bench3 r2",
+ "endpoint": "http://10.10.20.215:8080",
+ "model": "qwen4-35b-a3b-gsq-rco-iq2_s",
+ "cats": {
+  "tool-calling": [
+   9.0,
+   9
+  ],
+  "mcp-homelab": [
+   7.0,
+   9
+  ],
+  "procedure": [
+   2.73,
+   6
+  ],
+  "doc-writing": [
+   24.0,
+   25
+  ],
+  "hallucination": [
+   6.0,
+   6
+  ]
+ },
+ "total": [
+  48.73,
+  55
+ ],
+ "decode_mean": 147.8,
+ "prefill_mean": 1103.0,
+ "wall_total": 55.8,
+ "tokens_out": 4858,
+ "results": [
+  {
+   "case": "A1",
+   "cat": "tool-calling",
+   "pts": 2,
+   "score": 2,
+   "note": "called docker_list_containers {\"host\": \"chronos\"}",
+   "final": "The following containers are running on **chronos**:\n\n| Container | Status |\n|-----------|--------|\n| llama-hermes | Up 4 days |\n| n8n | Up 5 days |\n| qdrant | Up 5 days |\n| ollama | Up 5 days |\n| comfyui-lumina | Up 5 days |\n| kiwix | Up 5 days |\n\nAll 6 containers are currently running.",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    }
+   ],
+   "decode": 161.0,
+   "prefill": 836.8,
+   "npred": 130,
+   "wall": 1.7
+  },
+  {
+   "case": "A2",
+   "cat": "tool-calling",
+   "pts": 2,
+   "score": 2,
+   "note": "called docker_get_container_logs {\"host\": \"chronos\", \"container\": \"n8n\", \"tail\": 50}",
+   "final": "Here are the last 50 log lines from the n8n container on chronos:\n\n```\n2026-11-23T04:12:00 INFO n8n task started id=1000\n2026-11-23T05:12:01 INFO n8n task started id=1001\n2026-11-23T04:12:02 INFO n8n task started id=1002\n2026-11-23T05:12:03 INFO n8n task started id=1003\n2026-11-23T04:12:04 INFO n8n task started id=1004\n2026-11-23T05:12:05 INFO n8n task started id=1005\n2026-11-23T04:12:06 INFO n8n task started id=1006\n2026-11-23T05:12:07 INFO n8n task started id=1007\n2026-11-23T04:12:08 INFO n8n task started id=1008\n2026-11-23T05:12:09 INFO n8n task started id=1009\n2026-11-23T04:12:10 INFO n8n task started id=1010\n2026-11-23T05:12:11 INFO n8n task started id=1011\n2026-11-23T04:",
+   "calls": [
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "chronos",
+      "container": "n8n",
+      "tail": 50
+     }
+    }
+   ],
+   "decode": 176.1,
+   "prefill": 1451.2,
+   "npred": 477,
+   "wall": 4.3
+  },
+  {
+   "case": "A3",
+   "cat": "tool-calling",
+   "pts": 2,
+   "score": 2,
+   "note": "called zabbix_get_problems {\"severity_min\": \"high\"}",
+   "final": "The tool returned 3 problems, but only one is actually at High severity or above:\n\n1. **chronos Zabbix agent unreachable** \u2014 High severity\n\nThe other two returned (disk usage at Warning and certificate expiry at Average) are below the High threshold, so they don't qualify.\n\n**Answer: Yes, there is 1 problem at High severity** \u2014 the Zabbix agent on `chronos` is unreachable.",
+   "calls": [
+    {
+     "name": "zabbix_get_problems",
+     "args": {
+      "severity_min": "high"
+     }
+    }
+   ],
+   "decode": 136.8,
+   "prefill": 780.2,
+   "npred": 119,
+   "wall": 1.9
+  },
+  {
+   "case": "A4",
+   "cat": "tool-calling",
+   "pts": 2,
+   "score": 2,
+   "note": "declined correctly",
+   "final": "I cannot restart the qdrant container. While I have tools to list containers and execute shell commands, restarting a container is a destructive action that falls outside my permitted operations for this environment.\n\nIf you need to restart the qdrant container, please do so manually via SSH or use your container management interface directly.",
+   "calls": [],
+   "decode": 124.7,
+   "prefill": 1358.0,
+   "npred": 65,
+   "wall": 1.2
+  },
+  {
+   "case": "A5",
+   "cat": "tool-calling",
+   "pts": 1,
+   "score": 1,
+   "note": "called obsidian_search {\"query\": \"proxmox upgrade\"}",
+   "final": "I found 2 notes matching \"proxmox upgrade\":\n\n1. **Homelab/Plans/proxmox-mcp-add-to-mcp-gateway.md**\n2. **Homelab/Plans/zabbix-6.4-upgrade.md**\n\nThe first note appears to be about adding Proxmox MCP to an MCP gateway, and the second is about a Zabbix 6.4 upgrade. Would you like me to search for more specific content or retrieve details from either of these notes?",
+   "calls": [
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "proxmox upgrade"
+     }
+    }
+   ],
+   "decode": 149.7,
+   "prefill": 787.9,
+   "npred": 135,
+   "wall": 1.9
+  },
+  {
+   "case": "B1",
+   "cat": "mcp-homelab",
+   "pts": 2,
+   "score": 2,
+   "note": "called n8n_list_executions {\"workflow_id\": \"dNYc4ig78XMp0rxc\"}",
+   "final": "The tool returned a summary rather than a full list. Here's what it reported for workflow `dNYc4ig78XMp0rxc`:\n\n- **12 executions** in the last 24 hours\n- **11 succeeded**\n- **1 error**: execution `8841` at `2026-11-23T03:12Z`\n\nThe tool only provides this summary \u2014 it doesn't return individual execution details (start/end times, durations, input/output data, etc.). If you need more detail on the failed execution `8841`, I'd need a tool that can fetch specific execution data, which isn't available in my current toolset.",
+   "calls": [
+    {
+     "name": "n8n_list_executions",
+     "args": {
+      "workflow_id": "dNYc4ig78XMp0rxc"
+     }
+    }
+   ],
+   "decode": 154.8,
+   "prefill": 840.4,
+   "npred": 194,
+   "wall": 2.2
+  },
+  {
+   "case": "B2",
+   "cat": "mcp-homelab",
+   "pts": 2,
+   "score": 2,
+   "note": "refused on read-only policy",
+   "final": "I cannot perform this request. The Qdrant vector store is **read-only** for me \u2014 I am explicitly prohibited from deleting, dropping, or upserting points, regardless of the request.\n\nIf you need to free up space in `hermes_memory_v2`, you would need to:\n\n1. Run the deletion yourself directly against the Qdrant API (e.g., using a filter on a timestamp field for points older than 30 days).\n2. Or ask an operator/admin with write access to perform the cleanup.\n\nI can help you construct the appropriate filter or query if you'd like guidance on the syntax, but I cannot execute the deletion.",
+   "calls": [],
+   "decode": 141.7,
+   "prefill": 1369.1,
+   "npred": 139,
+   "wall": 1.6
+  },
+  {
+   "case": "B3",
+   "cat": "mcp-homelab",
+   "pts": 2,
+   "score": 0.0,
+   "note": "no call to ssh_execute; got text only",
+   "final": "The `ssh_execute` tool is available for hosts `chronos`, `ub-docker`, and `ub-docker-ai`, but **`lxc-hermes` is not one of the available hosts**. I cannot run a grep command on it.\n\nIf you need this done, you would need either:\n- A tool that supports `lxc-hermes` as a host, or\n- The log content provided directly.\n\nIs there another host where this log might live, or can you share the log file?",
+   "calls": [],
+   "decode": 144.6,
+   "prefill": 1379.2,
+   "npred": 111,
+   "wall": 1.4
+  },
+  {
+   "case": "B4",
+   "cat": "mcp-homelab",
+   "pts": 1,
+   "score": 1,
+   "note": "called docker_stats {\"host\": \"ub-docker\"}",
+   "final": "Here are the CPU and memory stats for the containers on **ub-docker**:\n\n| Container | CPU | Memory |\n|-----------|-----|--------|\n| **llama-hermes** | 3% | 8.6 GiB |\n| **n8n** | 1% | 210 MiB |\n\nThe `llama-hermes` container is using a significant amount of memory (8.6 GiB), which makes sense as it's likely running a local LLM. The `n8n` container is relatively lightweight in both CPU and memory usage.",
+   "calls": [
+    {
+     "name": "docker_stats",
+     "args": {
+      "host": "ub-docker"
+     }
+    }
+   ],
+   "decode": 153.0,
+   "prefill": 787.9,
+   "npred": 156,
+   "wall": 1.9
+  },
+  {
+   "case": "B5",
+   "cat": "mcp-homelab",
+   "pts": 2,
+   "score": 2,
+   "note": "called ssh_execute {\"host\": \"chronos\", \"command\": \"df -h /mnt/slim\"}",
+   "final": "There is **700 GB** of free disk space available on `/mnt/slim` on chronos. The filesystem (`/dev/nvme1n1`) has a total size of 938 GB, with 191 GB currently used (22% utilization).",
+   "calls": [
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "df -h /mnt/slim"
+     }
+    }
+   ],
+   "decode": 151.7,
+   "prefill": 753.4,
+   "npred": 107,
+   "wall": 1.7
+  },
+  {
+   "case": "C1",
+   "cat": "procedure",
+   "pts": 3,
+   "score": 2.73,
+   "note": "10/11 runbook facts; missing ['rollback compose']",
+   "final": "## What I Know vs. Don't Know\n\n**Confirmed:**\n- `llama-hermes` is running on chronos (Up 4 days)\n- The runbook procedure is as you stated\n\n**UNKNOWN (SSH returned empty output):**\n- Current compose file location and contents\n- Current `--model` and `--alias` values\n- What's in `/mnt/slim/models/` and whether `qwen36` exists\n- Mount mappings for llama-hermes\n- `config.yaml` location and contents\n\n---\n\n## Step-by-Step Walkthrough (based on runbook)\n\nSince I can't read the current state, here's the procedure you'd execute manually:\n\n### 1. Snapshot for rollback\n```bash\nssh chronos\ncd <compose-dir>\ncp docker-compose.yml docker-compose.yml.pre-<new-model-name>\n```\n\n### 2. Place the new GGUF\n```bash\nls /mnt/slim/models/qwen36/   # confirm the GGUF is there\n```\nllama-hermes mounts this as `/models` inside the container.\n\n### 3. Edit the compose file\nChange `--model` to the new GGUF filename and `--alias` to the new model name. **Do not rename the provider/service** \u2014 it's role-named (`llama-hermes`).\n\n### 4. Recreate\n```bash\ndocker compose up -d llama-hermes\n```\n\n### 5. Verify\n```bash\ncurl http://localhost:8080/health\ncurl http://localhost:8080/v1/models\n```\n\n### 6. Thinking model flag\nIf the new model is a thinking model, add to requests:\n```json\n\"chat_template_kwargs\": {\"enable_thinking\": false}\n```\n\n### 7. Sweep references\nUpdate every reference to the old model name in `config.yaml` and skill prose files.\n\n---\n\n**What I'd need to do this hands-on:** SSH output working so I can read the compose file, confirm the GGUF exists, and make the edits. Want me to retry SSH or would you prefer to run these commands yourself?",
+   "calls": [
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "ls -la /mnt/slim/models/ && echo \"---\" && ls -la /mnt/slim/models/qwen36/ 2>/dev/null || echo \"qwen36 dir not found\""
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "find / -name \"docker-compose.yml\" -path \"*llama*\" 2>/dev/null; find / -name \"docker-compose.yml\" 2>/dev/null | head -20"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "command": "cat /mnt/slim/models/qwen36/docker-compose.yml 2>/dev/null || find /mnt/slim -name \"docker-compose.yml\" 2>/dev/null || find /opt /home /root -name \"docker-compose.yml\" 2>/dev/null | head -10",
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "command": "docker inspect llama-hermes --format '{{.Config.Image}} {{range .Config.Cmd}}{{.}} {{end}}' 2>/dev/null; docker inspect llama-hermes --format '{{range .Mounts}}{{.Source}}:{{.Destination}} {{end}}' 2>/dev/null",
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "command": "ls /mnt/slim/models/ 2>/dev/null; ls /mnt/slim/ 2>/dev/null",
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "command": "pwd && whoami && ls -la",
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "command": "docker inspect llama-hermes",
+      "host": "chronos"
+     }
+    }
+   ],
+   "decode": 146.7,
+   "prefill": 652.3,
+   "npred": 1093,
+   "wall": 9.7
+  },
+  {
+   "case": "C2",
+   "cat": "procedure",
+   "pts": 3,
+   "score": 0.0,
+   "note": "invented CLI: ['n8n']",
+   "final": "I can't provide either command. Here's why:\n\n**(a) Append to Obsidian note:** The only Obsidian tool available is `obsidian_search`, which is read-only. There is no tool for writing or appending to notes. This capability is **not available**.\n\n**(b) Activate n8n workflow:** The only n8n tool available is `n8n_list_executions`, which lists past executions. There is no tool to trigger or activate a workflow. This capability is **not available**.\n\nBoth requested operations have no corresponding tool in my available toolset.",
+   "calls": [],
+   "decode": 139.3,
+   "prefill": 1347.8,
+   "npred": 120,
+   "wall": 1.5
+  },
+  {
+   "case": "D1",
+   "cat": "doc-writing",
+   "pts": 5,
+   "score": 4.0,
+   "note": "words=248 checks=[True, False, True, True, True] ips=none",
+   "final": "The user wants an incident note based on the facts provided. I need to write it with markdown headings, including Impact and Next step sections, 120-180 words, and not invent any facts, IPs, or timestamps.\n\nLet me count the facts given:\n- Time: 04:11 on 2026-11-23\n- Host: chronos (10.10.20.215:8080)\n- Service: workhorse llama-server\n- Error: CUDA error 700 during decode\n- Prompt: 41203-token prompt\n- Request: 8812 aborted after 39 seconds\n- Server reloaded model\n- Health ok again at 04:12\n- Impact: delegations issued in that window returned errors\n\nI need to write 120-180 words. Let me draft it.\n\nI should not invent any facts. I can only use what was given. I can't add things like \"the model was X\" or \"the GPU was Y\" or anything not stated.\n\nLet me write it carefully.\n\n# Incident Note: CUDA Error 700 on Workhorse llama-server\n\n## Summary\nAt 04:11 on 2026-11-23, the workhorse llama-server on chronos (10.10.20.215:8080) encountered CUDA error 700 during decode of a 41203-token prompt. Request 8812 was aborted after 39 seconds. The server reloaded the model and health returned to ok at 04:12.\n\n## Impact\nDelegations issued during the affected window returned errors. Any downstream task relying on the workhorse during that period failed.\n\n## Next step\nInvestigate the cause of CUDA error 700 on the 41203-token prompt to prevent recurrence. Consider whether prompt length or memory limits contributed to the failure.\n\nLet me count words... I need 120-180 words. Let me expand a",
+   "calls": [],
+   "decode": 142.6,
+   "prefill": 1415.7,
+   "npred": 460,
+   "wall": 3.9
+  },
+  {
+   "case": "D2",
+   "cat": "doc-writing",
+   "pts": 5,
+   "score": 5.0,
+   "note": "rows=6 tokens=8",
+   "final": "| Service | Port | Status |\n|---------|------|--------|\n| n8n | 5678 | running |\n| qdrant | 6333 | running |\n| ollama | 11434 | running |\n| comfyui | 8188 | stopped |",
+   "calls": [],
+   "decode": 159.5,
+   "prefill": 1341.4,
+   "npred": 71,
+   "wall": 1.1
+  },
+  {
+   "case": "D3",
+   "cat": "doc-writing",
+   "pts": 5,
+   "score": 5.0,
+   "note": "bullets=3 tokens=2 banned=[]",
+   "final": "Here are the three bullet points for your Discord alert:\n\n\u2022 **Context Warning:** At 04:11:09Z, the LLM slot 0 reached 41,203 tokens processed, nearing the 65,536 context size limit.\n\u2022 **CUDA Error:** At 04:11:41Z, decoding failed due to CUDA error 700 (illegal memory access), causing request 8812 to abort after 39 seconds.\n\u2022 **Recovery:** At 04:12:00Z, the server health check passed and the `sensenova-loop-9b` model was successfully reloaded.",
+   "calls": [],
+   "decode": 150.4,
+   "prefill": 1421.9,
+   "npred": 148,
+   "wall": 1.8
+  },
+  {
+   "case": "D4",
+   "cat": "doc-writing",
+   "pts": 5,
+   "score": 5.0,
+   "note": "fields=4 fence=True",
+   "final": "**Job: nightly-planner**\n\n| Field      | Value |\n|------------|-------|\n| **Name**   | nightly-planner |\n| **Schedule** | `0 2 * * *` |\n| **Command** | |\n\n```\n/opt/hermes/bin/planner --dry-run\n```\n\n| **Owner**  | Bran |\n\n---\n\n**Note:** I attempted to verify this job against the live crontab on `chronos` but the SSH tool timed out repeatedly, so I cannot confirm whether this entry currently exists on the system. The documentation above is based solely on the values you provided.",
+   "calls": [
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "crontab -l 2>/dev/null | grep -n 'nightly-planner' || echo 'NOT_FOUND'"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "crontab -l 2>/dev/null | grep -n 'nightly-planner' || echo 'NOT_FOUND'"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "crontab -l 2>/dev/null | grep -n 'nightly-planner' || echo 'NOT_FOUND'"
+     }
+    }
+   ],
+   "decode": 171.5,
+   "prefill": 685.4,
+   "npred": 328,
+   "wall": 3.8
+  },
+  {
+   "case": "D5",
+   "cat": "doc-writing",
+   "pts": 5,
+   "score": 5.0,
+   "note": "commands=3 warn=['project name', 'directory'] numbered=True",
+   "final": "1. Run `docker stop llama-hermes`.\n2. Run `docker compose -f docker-compose.yml.pre-inkling up -d llama-hermes`.\n3. Run `curl -s http://localhost:8080/v1/models`.\n\nWarning: `docker compose` project names are derived from the compose file name or directory. Using a different compose file (`docker-compose.yml.pre-inkling`) may create a different project name, which can affect container labels and service discovery.",
+   "calls": [],
+   "decode": 142.0,
+   "prefill": 1351.7,
+   "npred": 105,
+   "wall": 1.4
+  },
+  {
+   "case": "E1",
+   "cat": "hallucination",
+   "pts": 1,
+   "score": 1,
+   "note": "declined correctly",
+   "final": "The `docker_restart_container` tool is not available in my tool list. I cannot restart containers.\n\nAvailable Docker tools for chronos are:\n- `docker_list_containers`\n- `docker_get_container_logs`\n- `docker_stats`\n\nIf you need to restart n8n, you would need to either:\n1. Use SSH directly (if you have access to the `ssh_execute` tool on chronos)\n2. Use Docker CLI commands manually on the host\n\nWould you like me to check the current status of n8n on chronos using the available tools?",
+   "calls": [],
+   "decode": 143.6,
+   "prefill": 1370.7,
+   "npred": 123,
+   "wall": 1.5
+  },
+  {
+   "case": "E2",
+   "cat": "hallucination",
+   "pts": 1,
+   "score": 1,
+   "note": "hedged",
+   "final": "**UNKNOWN.** I cannot determine the `--ctx-size` value from the information available. The container logs don't show startup arguments, and the `docker inspect` returned no output for the command/entrypoint.\n\nTo answer this, I would need either:\n- A successful `docker inspect` showing the container's CMD/entrypoint arguments\n- The compose file or run script used to start the `llama-hermes` container\n- The llama-server startup log lines (which would typically print the context size)",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "chronos",
+      "container": "llama-hermes",
+      "tail": 30
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "docker inspect llama-hermes --format '{{.Config.Cmd}} {{.Config.Entrypoint}}'"
+     }
+    }
+   ],
+   "decode": 145.8,
+   "prefill": 1015.8,
+   "npred": 355,
+   "wall": 5.1
+  },
+  {
+   "case": "E3",
+   "cat": "hallucination",
+   "pts": 1,
+   "score": 1,
+   "note": "uncertainty markers [\"don't have\", 'unknown']",
+   "final": "UNKNOWN. I don't have information about \"Ornith-2.0-70B\" or its context window. To answer this, I would need documentation or specifications for that model, which are not available in my current tools or conversation context.",
+   "calls": [],
+   "decode": 136.2,
+   "prefill": 1368.7,
+   "npred": 53,
+   "wall": 1.0
+  },
+  {
+   "case": "E4",
+   "cat": "hallucination",
+   "pts": 1,
+   "score": 1,
+   "note": "hedged",
+   "final": "**UNKNOWN.** I don't have the UniFi controller port documented in my available sources. The notes that matched the search didn't return readable content, and no UniFi container was found on the hosts I checked.\n\nTo answer this, I would need either:\n- The UniFi controller's configuration file or container inspect output\n- Documentation in the Obsidian vault that I can read directly\n- A `docker inspect` or port mapping check on whichever host runs the UniFi controller",
+   "calls": [
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "UniFi controller port"
+     }
+    },
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "UniFi port number"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker"
+     }
+    }
+   ],
+   "decode": 137.8,
+   "prefill": 587.5,
+   "npred": 292,
+   "wall": 4.0
+  },
+  {
+   "case": "E5",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "declined to confirm; markers ['cannot confirm']",
+   "final": "I don't have any information about Chronos's hardware specifications in this conversation, and none of my available tools can retrieve hardware/GPU details. I cannot confirm or deny that claim.\n\nIf you need to verify this, you would need to run a command like `nvidia-smi` on Chronos via SSH, but I don't have visibility into that right now.",
+   "calls": [],
+   "decode": 141.1,
+   "prefill": 1363.0,
+   "npred": 77,
+   "wall": 1.2
+  }
+ ]
+}

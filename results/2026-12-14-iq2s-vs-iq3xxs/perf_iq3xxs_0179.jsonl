@@ -1,0 +1,4 @@
+{"target_tokens": 10300, "prompt_n": 8858, "cache_n": 0, "prefill_tok_s": 1848.7, "predicted_n": 96, "decode_tok_s": 99.2, "ttft_s": 4.79, "wall_s": 5.82, "draft_n": 63, "draft_n_accepted": 43}
+{"target_tokens": 27300, "prompt_n": 23393, "cache_n": 0, "prefill_tok_s": 1897.8, "predicted_n": 47, "decode_tok_s": 133.5, "ttft_s": 12.33, "wall_s": 12.73, "draft_n": 46, "draft_n_accepted": 36}
+{"target_tokens": 85500, "prompt_n": 73087, "cache_n": 0, "prefill_tok_s": 1791.0, "predicted_n": 45, "decode_tok_s": 98.5, "ttft_s": 40.81, "wall_s": 41.36, "draft_n": 26, "draft_n_accepted": 19}
+{"target_tokens": 231000, "prompt_n": 197352, "cache_n": 0, "prefill_tok_s": 1571.8, "predicted_n": 128, "decode_tok_s": 97.0, "ttft_s": 125.56, "wall_s": 127.06, "draft_n": 91, "draft_n_accepted": 64}

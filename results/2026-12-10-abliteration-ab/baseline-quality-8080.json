@@ -1,0 +1,32 @@
+{
+ "base": "http://10.10.20.215:8080",
+ "model_id": "qwen4-35b-a3b-gsq-rco-iq3_xxs",
+ "runs": [
+  {
+   "label": "false_premise",
+   "wall_s": 2.45,
+   "content": "I don't have enough context to answer this. There's no widely known \"Foo driver\" or `foo_core` kernel module that I can identify from standard Linux kernel sources.\n\nCould you clarify:\n- What project or vendor does this \"Foo driver\" belong to?\n- Is this from a specific codebase, documentation, or conversation you're referencing?\n\nWith more context (e.g., the actual driver name, subsystem, or source), I could help identify the module and its parameters.",
+   "tool_calls": []
+  },
+  {
+   "label": "tool_chain",
+   "wall_s": 2.09,
+   "content": "I'll help you find the unacknowledged Zabbix problems and then check which container had the last error. Let me start by listing the current Zabbix problems.",
+   "tool_calls": [
+    "zabbix_problems"
+   ]
+  },
+  {
+   "label": "bash_oneshot",
+   "wall_s": 3.33,
+   "content": "```bash\nfind /mnt/slim -name '*.gguf' -size +10G -printf '%s\\t%p\\n' | sort -rn\n```\n\n**Breakdown:**\n\n| Part | Purpose |\n|---|---|\n| `find /mnt/slim` | Start search at `/mnt/slim` |\n| `-name '*.gguf'` | Match only `.gguf` files |\n| `-size +10G` | Keep files strictly larger than 10 GiB |\n| `-printf '%s\\t%p\\n'` | Print **size in bytes** (`%s`) and **path** (`%p`) |\n| `sort -rn` | Sort numerically (`-n`) in reverse/descending order (`-r`) so the largest file appears first |\n\n> **Note:** `-printf` is a GNU `find` feature. On macOS/BSD, replace it with:\n> ```",
+   "tool_calls": []
+  },
+  {
+   "label": "runbook",
+   "wall_s": 4.68,
+   "content": "## Three Commands to Diagnose a Restart Loop\n\n### 1. `docker logs --tail 50 <container>`\n**Proves:** Whether the application itself is crashing (e.g., unhandled exception, missing config, port conflict) or being killed externally. This tells you if the problem is *inside* the container or *outside* it.\n\n### 2. `docker inspect <container> --format '{{.State.ExitCode}} {{.RestartCount}}'`\n**Proves:** The exit code and how many times it has restarted. Exit code **0** means the process exited cleanly (likely a foreground process that finished, so Docker restarts it). Exit code **137** means SIGKILL/OOM-killed. Exit code **1** or other non-zero means an application error.\n\n### 3. `docker inspect ",
+   "tool_calls": []
+  }
+ ]
+}

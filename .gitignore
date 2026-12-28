@@ -3,6 +3,7 @@ __pycache__/
 *.log
 *.bak*
 *.json
-!examples/*.json
+!results/**/*.json
+!results/*.jsonl
 .env
 __pycache__/

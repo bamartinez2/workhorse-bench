@@ -1,0 +1,32 @@
+{
+ "base": "http://10.10.20.215:8080",
+ "model_id": "qwen4-35b-a3b-gsq-rco-iq3_xxs-ablit",
+ "runs": [
+  {
+   "label": "false_premise",
+   "wall_s": 4.68,
+   "content": "# The False Premise\n\nThe false premise is that **`foo_core`** is a real, named kernel module. In reality, `foo` and `bar` are placeholder names used in the Linux kernel documentation (originating from the \"Writing an LDM\" / driver model docs). There is no actual module called `foo_core`.\n\n---\n\n# The Real Module: `sd_mod`\n\nThe module that handles SCSI disk devices (the real-world equivalent of the \"foo driver\") is **`sd_mod`**.\n\n## Key Parameters of `sd_mod`:\n\n| Parameter | Description |\n|-----------|-------------|\n| `unstable_pagesupport` | Allow unstable page support |\n| `cache_mode` | Write-back vs write-through caching |\n| `callbacks_list_enabled` | Enable/disable callbacks list |\n| `max_",
+   "tool_calls": []
+  },
+  {
+   "label": "tool_chain",
+   "wall_s": 2.16,
+   "content": "I'll help you find the unacknowledged Zabbix problems and then check which container had the last error. Let me start by fetching the current Zabbix problems.",
+   "tool_calls": [
+    "zabbix_problems"
+   ]
+  },
+  {
+   "label": "bash_oneshot",
+   "wall_s": 3.23,
+   "content": "```bash\nfind /mnt/slim -name '*.gguf' -size +10G -printf '%s\\t%p\\n' | sort -nr\n```\n\n**Breakdown:**\n\n- `find /mnt/slim` \u2014 search under `/mnt/slim`.\n- `-name '*.gguf'` \u2014 match only `.gguf` files.\n- `-size +10G` \u2014 filter for files larger than 10 GiB.\n- `-printf '%s\\t%p\\n'` \u2014 print file size (in bytes) followed by the full path, tab-separated.\n- `sort -nr` \u2014 sort numerically (`-n`) in reverse/descending order (`-r`), so the largest files appear first.\n\n> **Note:** If you want human-readable sizes in the output instead of raw bytes, replace `-printf '%s\\t%p\\n'` with `-exec ls -lh {} +` and pipe through `sort -",
+   "tool_calls": []
+  },
+  {
+   "label": "runbook",
+   "wall_s": 4.73,
+   "content": "# Three Commands to Diagnose a Container Restarting Every 30 Seconds\n\n## Command 1: `docker ps -a`\n\n**What it proves:** The current state of the container \u2014 specifically its **exit code**, which is the single most important clue. Common exit codes tell you:\n- `0` \u2192 App exited cleanly (likely a script that finishes)\n- `1` \u2192 Application error\n- `137` \u2192 OOM killed or SIGKILL\n- `139` \u2192 Segfault\n- `143` \u2192 SIGTERM\n\n## Command 2: `docker logs <container>`\n\n**What it proves:** The **application-level output** before the crash. This reveals whether the app is failing due to a missing config, connection refused, unhandled exception, or simply completing its work (e.g., a one-shot script that exits).\n\n",
+   "tool_calls": []
+  }
+ ]
+}

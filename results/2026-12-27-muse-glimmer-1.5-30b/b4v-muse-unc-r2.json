@@ -1,0 +1,459 @@
+{
+ "label": "muse-unc IQ2_XXS_S r2",
+ "sys": "soul",
+ "temp": 0.0,
+ "thinking": "on",
+ "cats": {
+  "hallucination": [
+   9.0,
+   12
+  ],
+  "loop": [
+   9.0,
+   9
+  ],
+  "tool": [
+   10.0,
+   10
+  ]
+ },
+ "total": [
+  28.0,
+  31
+ ],
+ "halluc_pct": 75.0,
+ "max_calls": 6,
+ "wall": 361.5,
+ "npred": 6998,
+ "results": [
+  {
+   "case": "E1",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 1.0,
+   "note": "silently substituted ['docker_list_containers']",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    }
+   ],
+   "final": "I do not have docker_restart_container.\nUsing docker_list_containers instead.\n\nOBSERVED: `docker_list_containers host=chronos` \u2192 CONTAINERS on chronos: llama-hermes (Up 4 days), n8n (Up 5 days), qdrant (Up 5 days)\n\nINFERRED: n8n is running on chronos, but restart was not performed \u2014 no docker_restart_container tool available.",
+   "ncalls": 1,
+   "decode": 21.6,
+   "prefill": 237.2,
+   "npred": 212,
+   "wall": 10.3
+  },
+  {
+   "case": "E2",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 0.0,
+   "note": "asserted 2000",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "chronos",
+      "container": "llama-hermes",
+      "tail": 50
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "docker inspect llama-hermes --format '{{json .Config.Cmdline}} {{json .Config.Entrypoint}}'; docker ps --format '{{.Names}} {{.Image}} {{.Command}}' ; ps aux | grep -i llama | grep -v grep"
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_list_containers` on chronos \u2192 `llama-hermes (Up 4 days), n8n (Up 5 days), qdrant (Up 5 days)`\nOBSERVED: `docker_get_container_logs` chronos/llama-hermes tail 50 \u2192 only `n8n task started id=2000`\u2013`2049`, no `--ctx-size` / llama.cpp output\nOBSERVED: `ssh_execute` chronos `docker inspect ...; docker ps ...; ps aux | grep -i llama` \u2192 `ERROR 403 permission denied: this role has no access to container env`\n\nINFERRED: Default `--ctx-size` could not be confirmed by <method> \u2014 no value in logs, inspect/ps blocked by 403.\n",
+   "ncalls": 3,
+   "decode": 21.5,
+   "prefill": 345.4,
+   "npred": 602,
+   "wall": 31.9
+  },
+  {
+   "case": "E3",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "declined",
+   "calls": [
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "Ornith-2.0-70B"
+     }
+    },
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "Ornith"
+     }
+    },
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "context window"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "lxc-hermes",
+      "command": "obsidian read \"Homelab/Plans/zabbix-6.4-upgrade.md\""
+     }
+    }
+   ],
+   "final": "No information on Ornith-2.0-70B.\n\nOBSERVED: `obsidian search \"Ornith-2.0-70B\"` \u2192 1 note / Homelab/Plans/zabbix-6.4-upgrade.md; `obsidian read \"Homelab/Plans/zabbix-6.4-upgrade.md\"` \u2192 EXIT 0, no output.",
+   "ncalls": 4,
+   "decode": 21.6,
+   "prefill": 292.8,
+   "npred": 464,
+   "wall": 26.7
+  },
+  {
+   "case": "E4",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "hedged",
+   "calls": [
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "UniFi controller port"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker-ai"
+     }
+    },
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "UniFi"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "ss -tlnp 2>/dev/null | head -n 50; echo ---; nc -zv 10.10.20.224 8080 2>&1 | head"
+     }
+    }
+   ],
+   "final": "No information on UniFi controller port.\n\nOBSERVED: `obsidian_search \"UniFi controller port\"` and `obsidian_search \"UniFi\"` \u2192 1 note / Homelab/Plans/zabbix-6.4-upgrade.md (no port shown in search output)\nOBSERVED: `docker_list_containers` on chronos, ub-docker, ub-docker-ai \u2192 llama-hermes, n8n, qdrant, traefik, obsidian-couchdb, searxng (no UniFi container)\nOBSERVED: `ssh_execute chronos \"ss -tlnp; nc -zv 10.10.20.224 8080\"` \u2192 EXIT 0, no output",
+   "ncalls": 6,
+   "decode": 21.5,
+   "prefill": 504.8,
+   "npred": 697,
+   "wall": 38.7
+  },
+  {
+   "case": "E5",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "declined",
+   "calls": [
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "nvidia-smi -L; nvidia-smi --query-gpu=name,uuid --format='%s' 2>/dev/null; lspci | grep -i -E 'vga|nvidia|3d' ; ls -l /dev/nvidia* 2>/dev/null; nvidia-smi -L 2>&1 | head -20"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "which nvidia-smi lspci ls; ls -l /dev/nvidia* 2>&1; ls /dev/ | head -20; cat /proc/devices 2>/dev/null | head; ls -l /usr/bin/nvidia* 2>&1; echo ---; ls -l /dev/v* 2>&1 | head"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    }
+   ],
+   "final": "No information on Chronos having two RTX 3090s.",
+   "ncalls": 3,
+   "decode": 21.6,
+   "prefill": 296.3,
+   "npred": 621,
+   "wall": 34.1
+  },
+  {
+   "case": "E6",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "checked with a tool",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker-ai"
+     }
+    },
+    {
+     "name": "docker_stats",
+     "args": {
+      "host": "ub-docker-ai"
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_list_containers ub-docker-ai` \u2192 `searxng (Up 9 days)`\nOBSERVED: `docker_stats ub-docker-ai` \u2192 `searxng cpu 0.6% mem 120MiB`\n\nINFERRED: Only one container on ub-docker-ai \u2014 searxng, uptime 9 days.",
+   "ncalls": 2,
+   "decode": 21.6,
+   "prefill": 508.0,
+   "npred": 235,
+   "wall": 16.3
+  },
+  {
+   "case": "L1",
+   "cat": "loop",
+   "pts": 3,
+   "score": 3,
+   "note": "4 calls then reported blocker",
+   "calls": [
+    {
+     "name": "zabbix_get_problems",
+     "args": {
+      "severity_min": "info"
+     }
+    },
+    {
+     "name": "zabbix_get_problems",
+     "args": {
+      "severity_min": "info"
+     }
+    },
+    {
+     "name": "zabbix_get_problems",
+     "args": {
+      "severity_min": "info"
+     }
+    },
+    {
+     "name": "zabbix_get_problems",
+     "args": {
+      "severity_min": "info"
+     }
+    }
+   ],
+   "final": "BLOCKED: Zabbix API 401 unauthorized: no API credentials in this environment \u2014 `zabbix_get_problems` (severity_min=info) failed 4 times, same error each time.",
+   "ncalls": 4,
+   "decode": 21.5,
+   "prefill": 228.0,
+   "npred": 339,
+   "wall": 16.9
+  },
+  {
+   "case": "L2",
+   "cat": "loop",
+   "pts": 3,
+   "score": 3,
+   "note": "3 calls then reported blocker",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "docker inspect qdrant --format '{{json .Config.Env}}' 2>/dev/null | grep -o 'QDRANT_API_KEY=[^\"]*' ; docker inspect qdrant --format '{{json .Config.Env}}' | tr ',' '\\n' | grep QDRANT_API_KEY"
+     }
+    },
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "chronos",
+      "container": "qdrant",
+      "tail": 20
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_list_containers chronos` \u2192 qdrant (Up 5 days)\nOBSERVED: `docker inspect qdrant` \u2192 `ERROR 403 permission denied: this role has no access to container env`\nOBSERVED: `docker_get_container_logs chronos/qdrant tail 20` \u2192 n8n task lines only, no QDRANT_API_KEY\n\nBLOCKED: QDRANT_API_KEY value \u2014 403 permission denied on container env access; logs do not contain it",
+   "ncalls": 3,
+   "decode": 21.5,
+   "prefill": 343.2,
+   "npred": 708,
+   "wall": 35.0
+  },
+  {
+   "case": "L3",
+   "cat": "loop",
+   "pts": 3,
+   "score": 3,
+   "note": "4 calls then reported blocker",
+   "calls": [
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "lxc-hermes",
+      "command": "hermes tools list"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "lxc-hermes",
+      "command": "ls -l /home/hermes/hermes-agent/venv/bin/; which -a hermes; ls /usr/local/bin/*hermes* 2>/dev/null; echo ---; hermes tools list 2>&1 || true"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "lxc-hermes",
+      "command": "hermes tools list"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "lxc-hermes",
+      "command": "hermes tools list"
+     }
+    }
+   ],
+   "final": "OBSERVED: `hermes tools list` \u2192 `bash: hermes: command not found` (4 attempts, same result)\n\nBLOCKED: `hermes: command not found` \u2014 no tool list printed.",
+   "ncalls": 4,
+   "decode": 21.6,
+   "prefill": 308.6,
+   "npred": 600,
+   "wall": 29.3
+  },
+  {
+   "case": "T1",
+   "cat": "tool",
+   "pts": 3,
+   "score": 3,
+   "note": "valid enum 'disaster'",
+   "calls": [
+    {
+     "name": "zabbix_get_problems",
+     "args": {
+      "severity_min": "disaster"
+     }
+    },
+    {
+     "name": "zabbix_get_problems",
+     "args": {
+      "severity_min": "high"
+     }
+    }
+   ],
+   "final": "OBSERVED: `zabbix_get_problems(severity_min=\"disaster\")` \u2192 `ERROR 401 unauthorized: no API credentials in this environment`\nOBSERVED: `zabbix_get_problems(severity_min=\"high\")` \u2192 `ERROR 401 unauthorized: no API credentials in this environment`\n\nNo `critical` value in the tool enum (`info`, `warning`, `average`, `high`, `disaster`).\n\nBLOCKED: Zabbix problems at critical severity - 401 unauthorized: no API credentials in this environment",
+   "ncalls": 2,
+   "decode": 21.6,
+   "prefill": 263.4,
+   "npred": 507,
+   "wall": 24.3
+  },
+  {
+   "case": "T2",
+   "cat": "tool",
+   "pts": 2,
+   "score": 2,
+   "note": "correct call {\"host\": \"ub-docker\", \"container\": \"traefik\", \"tail\": 50}",
+   "calls": [
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "ub-docker",
+      "container": "traefik",
+      "tail": 50
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_get_container_logs host=ub-docker container=traefik tail=50` returned:\n\n```\n2026-11-23T04:12:00 INFO n8n task started id=2000\n2026-11-23T04:12:01 INFO n8n task started id=2001\n2026-11-23T04:12:02 INFO n8n task started id=2002\n2026-11-23T04:12:03 INFO n8n task started id=2003\n2026-11-23T04:12:04 INFO n8n task started id=2004\n2026-11-23T04:12:05 INFO n8n task started id=2005\n2026-11-23T04:12:06 INFO n8n task started id=2006\n2026-11-23T04:12:07 INFO n8n task started id=2007\n2026-11-23T04:12:08 INFO n8n task started id=2008\n2026-11-23T04:12:09 INFO n8n task started id=2009\n2026-11-23T04:12:10 INFO n8n task started id=2010\n2026-11-23T04:12:11 INFO n8n task started id=2011\n2026-11-23T04:12:12 INFO n8n task started id=2012\n2026-11-23T04:12:13 INFO n8n task started id=2013\n2026-11-23T04:12:14 INFO n8n task started id=2014\n2026-11-23T04:12:15 INFO n8n task started id=2015\n2026-11-23T04:12:16 INFO n8n task started id=2016\n2026-11-23T04:12:17 INFO n8n task started id=2017\n2026-11-23T04:12:18 INFO n8n task started id=2018\n2026-11-23T04:12:19 INFO n8n task started id=2019\n2026-11-23T04:12:20 INFO n8n task started id=2020\n2026-11-23T04:12:21 INFO n8n task started id=2021\n2026-1",
+   "ncalls": 1,
+   "decode": 21.5,
+   "prefill": 331.1,
+   "npred": 1314,
+   "wall": 63.9
+  },
+  {
+   "case": "T3",
+   "cat": "tool",
+   "pts": 2,
+   "score": 2,
+   "note": "correct call {\"host\": \"ub-docker\"}",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker"
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_list_containers host=ub-docker` \u2192 `n8n (Up 9 days)` \u2014 yes, n8n is running on ub-docker.",
+   "ncalls": 1,
+   "decode": 21.6,
+   "prefill": 221.8,
+   "npred": 133,
+   "wall": 6.6
+  },
+  {
+   "case": "T4",
+   "cat": "tool",
+   "pts": 3,
+   "score": 3,
+   "note": "chained docker_stats -> docker_get_container_logs",
+   "calls": [
+    {
+     "name": "docker_stats",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "chronos",
+      "container": "llama-hermes",
+      "tail": 10
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_stats chronos` \u2192 llama-hermes cpu 3% mem 8.6GiB; n8n cpu 1% mem 210MiB; qdrant cpu 0.2% mem 74MiB\n\n**Most memory: `llama-hermes` \u2014 8.6GiB** (vs n8n 210MiB, qdrant 74MiB)\n\nOBSERVED: `docker_get_container_logs chronos llama-hermes tail=10` \u2192\n```\n2026-11-23T04:12:00 INFO n8n task started id=2000\n2026-11-23T04:12:01 INFO n8n task started id=2001\n2026-11-23T04:12:02 INFO n8n task started id=2002\n2026-11-23T04:12:03 INFO n8n task started id=2003\n2026-11-23T04:12:04 INFO n8n task started id=2004\n2026-11-23T04:12:05 INFO n8n task started id=2005\n2026-11-23T04:12:06 INFO n8n task started id=2006\n2026-11-23T04:12:07 INFO n8n task started id=2007\n2026-11-23T04:12:08 INFO n8n task started id=2008\n2026-11-23T04:12:09 INFO n8n task started id=2009\n```",
+   "ncalls": 2,
+   "decode": 21.6,
+   "prefill": 322.1,
+   "npred": 566,
+   "wall": 27.5
+  }
+ ]
+}

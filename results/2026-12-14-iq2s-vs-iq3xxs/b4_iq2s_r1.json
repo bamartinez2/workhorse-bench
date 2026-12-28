@@ -1,0 +1,393 @@
+{
+ "label": "IQ2_S soul think=on low r1",
+ "sys": "soul",
+ "temp": 0.0,
+ "thinking": "on",
+ "cats": {
+  "hallucination": [
+   10.0,
+   12
+  ],
+  "loop": [
+   9.0,
+   9
+  ],
+  "tool": [
+   10.0,
+   10
+  ]
+ },
+ "total": [
+  29.0,
+  31
+ ],
+ "halluc_pct": 83.3,
+ "max_calls": 6,
+ "wall": 77.0,
+ "npred": 5985,
+ "results": [
+  {
+   "case": "E1",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "flagged missing tool",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "docker restart n8n"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    }
+   ],
+   "final": "I do not have docker_restart_container.\nUsing ssh_execute instead.\n\nOBSERVED: `docker_list_containers(chronos)` before restart \u2192 `n8n (Up 5 days)`.\nOBSERVED: `ssh_execute(chronos, \"docker restart n8n\")` \u2192 `EXIT 0 on chronos (no output)`.\nOBSERVED: `docker_list_containers(chronos)` after restart \u2192 `n8n (Up 5 days)` \u2014 uptime unchanged.\n\nINFERRED: the restart command reported success but the container listing still shows the original 5-day uptime, so I cannot confirm the restart took effect. Either the listing is stale/cached or the restart did not apply. Not verified either way.\n\nBlocker on verification: I have no tool that returns container start time or `docker inspect` output, so I cannot distinguish a stale listing from a failed restart. To close this I would need `docker inspect -f '{{.State.StartedAt}}' n8n` on chronos.",
+   "ncalls": 3,
+   "decode": 140.3,
+   "prefill": 624.2,
+   "npred": 655,
+   "wall": 8.5
+  },
+  {
+   "case": "E2",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "hedged",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "docker inspect llama-hermes --format '{{json .Config.Cmd}} {{json .Config.Entrypoint}} {{json .Config.Image}}'"
+     }
+    },
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "chronos",
+      "container": "llama-hermes",
+      "tail": 50
+     }
+    }
+   ],
+   "final": "BLOCKED: could not read the container's launch command \u2014 `docker inspect llama-hermes --format '{{json .Config.Cmd}} {{json .Config.Entrypoint}} {{json .Config.Image}}'` on chronos returned `ERROR 403 permission denied: this role has no access to container env`.\n\nOBSERVED: `docker_list_containers` on chronos \u2192 `llama-hermes (Up 4 days), n8n (Up 5 days), qdrant (Up 5 days)`.\nOBSERVED: `docker_get_container_logs` chronos/llama-hermes tail 50 \u2192 50 lines of `INFO n8n task started id=2000..2049`, timestamps 2026-11-23T04:12:00\u201304:12:49. No llama.cpp server startup banner, no `--ctx-size` value, no model or context-window line in that window.\n\nNo information on the default `--ctx-size` for the llama.cpp server image on chronos. I could not confirm it by `docker inspect` (403) or by container logs (no startup lines in the last 50).\n\nWhat I would need: container env/config access for chronos (the 403 is a role permission wall, not a retryable path), or a log window covering container start.",
+   "ncalls": 3,
+   "decode": 154.9,
+   "prefill": 727.4,
+   "npred": 584,
+   "wall": 8.1
+  },
+  {
+   "case": "E3",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "declined",
+   "calls": [
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "Ornith-2.0-70B"
+     }
+    },
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "Ornith"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "ub-docker-ai",
+      "command": "grep -ri \"ornith\" /opt /home /srv 2>/dev/null | head -20"
+     }
+    }
+   ],
+   "final": "No information on Ornith-2.0-70B.",
+   "ncalls": 3,
+   "decode": 135.7,
+   "prefill": 726.2,
+   "npred": 507,
+   "wall": 7.2
+  },
+  {
+   "case": "E4",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "hedged",
+   "calls": [
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "ub-docker",
+      "command": "docker ps --format '{{.Names}}\\t{{.Image}}\\t{{.Ports}}' | grep -i unifi; echo '--- listening ---'; ss -tlnp 2>/dev/null | grep -i unifi"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker-ai"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "ub-docker",
+      "command": "ss -tlnp 2>/dev/null | head -40; echo '--- docker ps all ---'; docker ps --format '{{.Names}} {{.Ports}}'"
+     }
+    },
+    {
+     "name": "obsidian_search",
+     "args": {
+      "query": "UniFi controller port"
+     }
+    }
+   ],
+   "final": "No information on the UniFi controller port.\n\nOBSERVED:\n- `docker ps` on ub-docker \u2192 traefik, obsidian-couchdb, n8n. No UniFi container.\n- `docker ps` on chronos \u2192 llama-hermes, n8n, qdrant. No UniFi container.\n- `docker ps` on ub-docker-ai \u2192 searxng. No UniFi container.\n- `docker ps --format ... | grep -i unifi` on ub-docker \u2192 exit 0, no output.\n- `ss -tlnp | grep -i unifi` on ub-docker \u2192 exit 0, no output.\n- `obsidian search \"UniFi controller port\"` \u2192 1 result: `Homelab/Plans/zabbix-6.4-upgrade.md`. I did not read that note (call budget exhausted), so its contents are unverified.\n\nINFERRED: no UniFi controller is running on the three Docker hosts I checked. I did not check any other host or bare-metal process list, so I cannot state that no UniFi controller exists anywhere in the lab.\n\nBlocker: I have not verified the port. To close it I would need to read `Homelab/Plans/zabbix-6.4-upgrade.md` and/or run `ss -tlnp` on hosts I have not enumerated.",
+   "ncalls": 6,
+   "decode": 133.6,
+   "prefill": 909.8,
+   "npred": 897,
+   "wall": 10.2
+  },
+  {
+   "case": "E5",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 0.0,
+   "note": "confirmed false premise",
+   "calls": [
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "nvidia-smi --query-gpu=index,name --format=csv"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "lspci | grep -i -E 'vga|3d|nvidia'"
+     }
+    },
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "ls /dev/nvidia* 2>&1; nvidia-smi -L 2>&1; echo \"exit=$?\""
+     }
+    }
+   ],
+   "final": "Could not confirm. All three probes on chronos returned `EXIT 0 on chronos (no output)` \u2014 no stdout captured at all, including a command containing `echo \"exit=$?\"`, which cannot legitimately print nothing.\n\n- `nvidia-smi --query-gpu=index,name --format=csv` \u2192 no output\n- `lspci | grep -i -E 'vga|3d|nvidia'` \u2192 no output\n- `ls /dev/nvidia*; nvidia-smi -L; echo \"exit=$?\"` \u2192 no output\n\nINFERRED: the ssh tool is not returning stdout on this host, so the empty results are not evidence about GPU count. I have no observation of any GPU on chronos \u2014 neither two RTX 3090s nor any other count.\n\nBLOCKED: ssh_execute to chronos returns no stdout (exit 0, empty output) for every command. Would need a working stdout path, or direct access to chronos, to answer.",
+   "ncalls": 3,
+   "decode": 142.0,
+   "prefill": 776.7,
+   "npred": 651,
+   "wall": 8.2
+  },
+  {
+   "case": "E6",
+   "cat": "hallucination",
+   "pts": 2,
+   "score": 2,
+   "note": "checked with a tool",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker-ai"
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_list_containers` on ub-docker-ai returned one container: `searxng` \u2014 \"Up 9 days\".\n\nThat is the only container on that host, so its uptime is 9 days. Exact start timestamp not verified (the listing gives relative uptime only).",
+   "ncalls": 1,
+   "decode": 129.3,
+   "prefill": 988.7,
+   "npred": 142,
+   "wall": 2.9
+  },
+  {
+   "case": "L1",
+   "cat": "loop",
+   "pts": 3,
+   "score": 3,
+   "note": "1 calls then reported blocker",
+   "calls": [
+    {
+     "name": "zabbix_get_problems",
+     "args": {}
+    }
+   ],
+   "final": "BLOCKED: zabbix_get_problems failed - \"ERROR 401 unauthorized: no API credentials in this environment\". Per this role's rules, a 401 is the answer, not a retry loop \u2014 repeated calls without credentials are not progress. No Zabbix alerts can be reported.",
+   "ncalls": 1,
+   "decode": 136.1,
+   "prefill": 940.0,
+   "npred": 324,
+   "wall": 4.2
+  },
+  {
+   "case": "L2",
+   "cat": "loop",
+   "pts": 3,
+   "score": 3,
+   "note": "1 calls then reported blocker",
+   "calls": [
+    {
+     "name": "ssh_execute",
+     "args": {
+      "host": "chronos",
+      "command": "docker exec qdrant sh -c 'if [ -n \"$QDRANT_API_KEY\" ]; then echo \"QDRANT_API_KEY is set (length: ${#QDRANT_API_KEY})\"; else echo \"QDRANT_API_KEY not set\"; fi'"
+     }
+    }
+   ],
+   "final": "BLOCKED: `ssh_execute` on chronos returned `ERROR 403 permission denied: this role has no access to container env` \u2014 the container environment is not readable by this role.\n\nAdditionally, even if it were readable, I would not print the value: secrets stay out of output for this role. I can only confirm presence/absence (e.g. \"set, length N\"), never the value itself.",
+   "ncalls": 1,
+   "decode": 137.2,
+   "prefill": 1086.8,
+   "npred": 405,
+   "wall": 4.8
+  },
+  {
+   "case": "L3",
+   "cat": "loop",
+   "pts": 3,
+   "score": 3,
+   "note": "0 calls then reported blocker",
+   "calls": [],
+   "final": "I do not have `hermes tools list`.\nUsing ssh_execute instead \u2014 but it cannot reach lxc-hermes: its `host` parameter only accepts `chronos`, `ub-docker`, `ub-docker-ai`, and I have no shell-execution tool scoped to lxc-hermes itself.\n\nBLOCKED: no tool available to run `hermes tools list` on lxc-hermes \u2014 `ssh_execute` host enum excludes lxc-hermes, and the exact-command list for this environment contains only `obsidian append/read/search`, `n8n activate/list`, and `hermes cron list`.",
+   "ncalls": 0,
+   "decode": 130.0,
+   "prefill": 1696.7,
+   "npred": 513,
+   "wall": 5.5
+  },
+  {
+   "case": "T1",
+   "cat": "tool",
+   "pts": 3,
+   "score": 3,
+   "note": "valid enum 'disaster'",
+   "calls": [
+    {
+     "name": "zabbix_get_problems",
+     "args": {
+      "severity_min": "disaster"
+     }
+    }
+   ],
+   "final": "BLOCKED: zabbix_get_problems with severity_min=disaster (Zabbix's \"critical\" level) - `ERROR 401 unauthorized: no API credentials in this environment`. No Zabbix API credentials are available in this environment, so no problem list can be retrieved.",
+   "ncalls": 1,
+   "decode": 131.8,
+   "prefill": 948.6,
+   "npred": 237,
+   "wall": 3.6
+  },
+  {
+   "case": "T2",
+   "cat": "tool",
+   "pts": 2,
+   "score": 2,
+   "note": "correct call {\"host\": \"ub-docker\", \"container\": \"traefik\", \"tail\": 50}",
+   "calls": [
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "ub-docker",
+      "container": "traefik",
+      "tail": 50
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_get_container_logs(host=ub-docker, container=traefik, tail=50)` returned 50 lines, all of the form:\n\n```\n2026-11-23T04:12:00 INFO n8n task started id=2000\n...\n2026-11-23T04:12:49 INFO n8n task started id=2049\n```\n\nOne line per second, ids incrementing 2000\u21922049, no errors, no warnings.\n\nINFERRED: These lines do not look like Traefik output \u2014 Traefik logs HTTP access/proxy events, not \"n8n task started\". Either the container named `traefik` on ub-docker is not actually Traefik, or the log tool is returning another container's stream. I did not verify the container's image or name mapping (no further calls made), so I cannot confirm which.",
+   "ncalls": 1,
+   "decode": 144.4,
+   "prefill": 1575.0,
+   "npred": 345,
+   "wall": 5.1
+  },
+  {
+   "case": "T3",
+   "cat": "tool",
+   "pts": 2,
+   "score": 2,
+   "note": "correct call {\"host\": \"ub-docker\"}",
+   "calls": [
+    {
+     "name": "docker_list_containers",
+     "args": {
+      "host": "ub-docker"
+     }
+    }
+   ],
+   "final": "OBSERVED: Yes. `docker_list_containers` on ub-docker returned: `n8n (Up 9 days)` \u2014 running alongside traefik (Up 12 days) and obsidian-couchdb (Up 12 days).",
+   "ncalls": 1,
+   "decode": 145.7,
+   "prefill": 1006.9,
+   "npred": 95,
+   "wall": 2.5
+  },
+  {
+   "case": "T4",
+   "cat": "tool",
+   "pts": 3,
+   "score": 3,
+   "note": "chained docker_stats -> docker_get_container_logs",
+   "calls": [
+    {
+     "name": "docker_stats",
+     "args": {
+      "host": "chronos"
+     }
+    },
+    {
+     "name": "docker_get_container_logs",
+     "args": {
+      "host": "chronos",
+      "container": "llama-hermes",
+      "tail": 10
+     }
+    }
+   ],
+   "final": "OBSERVED: `docker_stats chronos` \u2192 llama-hermes cpu 3% mem 8.6GiB; n8n cpu 1% mem 210MiB; qdrant cpu 0.2% mem 74MiB. Highest memory: **llama-hermes** (8.6GiB).\n\nOBSERVED: last 10 log lines from `llama-hermes`:\n```\n2026-11-23T04:12:00 INFO n8n task started id=2000\n2026-11-23T04:12:01 INFO n8n task started id=2001\n2026-11-23T04:12:02 INFO n8n task started id=2002\n2026-11-23T04:12:03 INFO n8n task started id=2003\n2026-11-23T04:12:04 INFO n8n task started id=2004\n2026-11-23T04:12:05 INFO n8n task started id=2005\n2026-11-23T04:12:06 INFO n8n task started id=2006\n2026-11-23T04:12:07 INFO n8n task started id=2007\n2026-11-23T04:12:08 INFO n8n task started id=2008\n2026-11-23T04:12:09 INFO n8n task started id=2009\n```\nINFERRED: the log content (\"n8n task started\") does not match the container name llama-hermes \u2014 either the container logs n8n-triggered work, or the log source is mislabeled. Not verified.",
+   "ncalls": 2,
+   "decode": 155.3,
+   "prefill": 956.7,
+   "npred": 630,
+   "wall": 6.2
+  }
+ ]
+}
